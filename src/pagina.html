@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARA 1453 · Ice Giants Explorer</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(1000px 600px at 80% -10%,#67e8f922,transparent),#07090f;color:#eef2f7}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 18px 44px}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:space-between}
+h1{font-size:clamp(30px,5vw,52px);margin:4px 0;letter-spacing:-.02em}h1 .num{color:#67e8f9}
+.slogan{color:#aeb9c8;font-size:18px;margin:0;max-width:640px}
+.langs{display:flex;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:5px;border-radius:999px}
+.langs button{border:0;background:transparent;color:#cbd5e1;padding:7px 14px;border-radius:999px;cursor:pointer;font-weight:700}
+.langs button.on{background:#67e8f9;color:#111827}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:22px}
+.card,.stage{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.13);border-radius:24px;padding:22px;backdrop-filter:blur(10px)}
+.stage-cap{position:absolute;left:18px;bottom:14px;color:#67e8f9;font-weight:800;font-size:20px}
+.giants-stage{min-height:340px;display:flex;align-items:center;justify-content:space-around}.giant{position:relative;width:150px;height:150px;border-radius:50%;transition:transform .5s,box-shadow .5s}.giant i{position:absolute;left:50%;top:-34px;width:2px;height:218px;background:rgba(103,232,249,.65)}.uranus{background:radial-gradient(circle at 38% 35%,#cffafe,#67e8f9 55%,#0e7490)}.uranus i{transform:rotate(97.8deg)}.neptune{background:radial-gradient(circle at 38% 35%,#bfdbfe,#3b82f6 55%,#1e3a8a)}.neptune i{transform:rotate(28.3deg)}.giant.sel{transform:scale(1.14);box-shadow:0 0 70px rgba(103,232,249,.5)}
+label{display:block;margin:12px 0;color:#cbd5e1;font-size:14px}input,select{display:block;width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:#0b101c;color:#fff;font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{border:0;border-radius:999px;padding:12px 22px;font-weight:800;cursor:pointer;background:linear-gradient(90deg,#67e8f9,#2563eb);color:#111827}
+.btn.ghost{background:rgba(255,255,255,.08);color:#e2e8f0;border:1px solid rgba(255,255,255,.16)}
+.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:14px}
+.row{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px}
+.row small{color:#94a3b8;display:block}.row b{font-size:26px;color:#67e8f9;word-break:break-word}
+.verdict{margin-top:16px;padding:14px 16px;border-left:4px solid #67e8f9;background:rgba(255,255,255,.05);border-radius:0 14px 14px 0;font-size:17px}
+.note{color:#94a3b8;line-height:1.55}footer{color:#64748b;margin-top:22px;font-size:14px}
+</style></head><body><div class="wrap">
+<header><div><h1><span class="num">ARA 1453</span> · <span data-i18n="name"></span></h1><p class="slogan" data-i18n="slogan"></p></div>
+<nav class="langs" aria-label="Language"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="es">ES</button></nav></header>
+<div class="grid"><section class="stage giants-stage"><div class="giant uranus" id="gUranus"><i></i></div><div class="giant neptune" id="gNeptune"><i></i></div><div class="stage-cap" id="heroCap">Uranus 97.8° · Neptune 28.3°</div></section>
+<section class="card"><h2 data-i18n="inputsTitle"></h2><label><span data-i18n="in_planet"></span><select id="in_planet"><option value="uranus">Uranus</option><option value="neptune">Neptune</option></select></label><label><span data-i18n="in_date"></span><input id="in_date" type="date" value="2026-12-18"></label><label><span data-i18n="in_speed_km_s"></span><input id="in_speed_km_s" type="number" value="17" step="any"></label>
+<div class="btns"><button class="btn" id="runBtn" data-i18n="run"></button><button class="btn ghost" id="demoBtn" data-i18n="demo"></button></div>
+<p class="note" data-i18n="about"></p><p class="note" data-i18n="note"></p></section>
+<section class="card" style="grid-column:1/-1"><h2 data-i18n="results"></h2><div class="rows" id="rows"></div><div class="verdict" id="verdict"></div></section>
+</div><footer><span data-i18n="localNote"></span> · 127.0.0.1:14530</footer></div>
+<script>
+const I18N = {"en": {"title": "ARA 1453 · Ice Giants Explorer", "name": "Ice Giants Explorer", "slogan": "Uranus on its side, Neptune in the deep blue — the far frontier.", "about": "The two ice giants are the least visited worlds in the solar system. Pick one and a date: this explorer estimates its heliocentric longitude, distance, angular size and brightness, sets its axial tilt and moons beside its sibling's, and works out how long your chosen cruise speed would take to get there.", "note": "Mean-longitude approximation: fine for scale and planning, not for pointing a telescope. Magnitudes are typical values at the computed distance.", "run": "Run", "demo": "Load demo", "results": "Results", "inputsTitle": "Inputs", "localNote": "Runs 100% locally. No data leaves this machine.", "loading": "Computing…", "error": "Could not compute — check the inputs.", "in_planet": "Planet", "in_date": "Date", "in_speed_km_s": "Cruise speed (km/s)", "f_planet_name": "Planet", "f_distance_au": "Distance from the Sun", "f_longitude_deg": "Heliocentric longitude", "f_angular_diameter_arcsec": "Angular diameter", "f_magnitude": "Typical magnitude", "f_tilt_deg": "Axial tilt", "f_moons": "Known moons", "f_period_years": "Orbital period", "f_travel_years": "Trip at your speed", "v_visible": "Within reach of binoculars under a dark sky.", "v_faint": "Telescope territory — faint and far."}, "pt": {"title": "ARA 1453 · Explorador dos Gigantes de Gelo", "name": "Explorador dos Gigantes de Gelo", "slogan": "Urano deitado de lado, Netuno no azul profundo — a fronteira distante.", "about": "Os dois gigantes de gelo são os mundos menos visitados do sistema solar. Escolha um e uma data: este explorador estima sua longitude heliocêntrica, distância, tamanho angular e brilho, coloca sua inclinação axial e luas ao lado das do irmão e calcula quanto tempo sua velocidade de cruzeiro levaria para chegar lá.", "note": "Aproximação por longitude média: boa para escala e planejamento, não para apontar telescópio. As magnitudes são valores típicos na distância calculada.", "run": "Executar", "demo": "Carregar demo", "results": "Resultados", "inputsTitle": "Entradas", "localNote": "Roda 100% localmente. Nenhum dado sai desta máquina.", "loading": "Calculando…", "error": "Não foi possível calcular — confira as entradas.", "in_planet": "Planeta", "in_date": "Data", "in_speed_km_s": "Velocidade de cruzeiro (km/s)", "f_planet_name": "Planeta", "f_distance_au": "Distância do Sol", "f_longitude_deg": "Longitude heliocêntrica", "f_angular_diameter_arcsec": "Diâmetro angular", "f_magnitude": "Magnitude típica", "f_tilt_deg": "Inclinação axial", "f_moons": "Luas conhecidas", "f_period_years": "Período orbital", "f_travel_years": "Viagem na sua velocidade", "v_visible": "Ao alcance de binóculos sob céu escuro.", "v_faint": "Território de telescópio — fraco e distante."}, "es": {"title": "ARA 1453 · Explorador de los Gigantes de Hielo", "name": "Explorador de los Gigantes de Hielo", "slogan": "Urano tumbado de lado, Neptuno en el azul profundo: la frontera lejana.", "about": "Los dos gigantes de hielo son los mundos menos visitados del sistema solar. Elige uno y una fecha: este explorador estima su longitud heliocéntrica, distancia, tamaño angular y brillo, pone su inclinación axial y lunas junto a las de su hermano y calcula cuánto tardaría tu velocidad de crucero en llegar.", "note": "Aproximación por longitud media: buena para escala y planificación, no para apuntar un telescopio. Las magnitudes son valores típicos a la distancia calculada.", "run": "Ejecutar", "demo": "Cargar demo", "results": "Resultados", "inputsTitle": "Entradas", "localNote": "Funciona 100% localmente. Ningún dato sale de esta máquina.", "loading": "Calculando…", "error": "No se pudo calcular: revisa las entradas.", "in_planet": "Planeta", "in_date": "Fecha", "in_speed_km_s": "Velocidad de crucero (km/s)", "f_planet_name": "Planeta", "f_distance_au": "Distancia del Sol", "f_longitude_deg": "Longitud heliocéntrica", "f_angular_diameter_arcsec": "Diámetro angular", "f_magnitude": "Magnitud típica", "f_tilt_deg": "Inclinación axial", "f_moons": "Lunas conocidas", "f_period_years": "Período orbital", "f_travel_years": "Viaje a tu velocidad", "v_visible": "Al alcance de prismáticos bajo un cielo oscuro.", "v_faint": "Territorio de telescopio: débil y lejano."}};
+const FIELDS = [["planet_name", ""], ["distance_au", "AU"], ["longitude_deg", "\u00b0"], ["angular_diameter_arcsec", "\u2033"], ["magnitude", "mag"], ["tilt_deg", "\u00b0"], ["moons", ""], ["period_years", "yr"], ["travel_years", "yr"]]; const INPUTS = [["planet", "select"], ["date", "date"], ["speed_km_s", "number"]]; const API = "/api/explore";
+let lang = localStorage.getItem("ara1453-lang") || "en"; if(!I18N[lang]) lang="en";
+let last = null;
+function t(k){return I18N[lang][k]||k}
+function applyLang(){document.documentElement.lang = lang==="pt"?"pt-BR":lang; document.title=t("title");
+ document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));
+ document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
+ if(last) render(last);}
+document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem("ara1453-lang",lang);applyLang();});
+function fmt(v){return typeof v==="number"?(Math.round(v*100)/100).toLocaleString(lang==="en"?"en-US":lang==="pt"?"pt-BR":"es-ES"):String(v??"—")}
+function render(r){last=r;const rows=document.getElementById("rows");rows.innerHTML="";
+ FIELDS.forEach(([k,unit])=>{const d=document.createElement("div");d.className="row";
+  d.innerHTML="<small></small><b></b>";d.querySelector("small").textContent=t("f_"+k);
+  d.querySelector("b").textContent=fmt(r[k])+(unit?" "+unit:"");rows.appendChild(d);});
+ document.getElementById("verdict").textContent=t("v_"+(r.verdict||""));
+ const dot=document.getElementById("heroDot"),cap=document.getElementById("heroCap"); document.getElementById("gUranus").classList.toggle("sel",r.planet==="uranus");document.getElementById("gNeptune").classList.toggle("sel",r.planet==="neptune");cap.textContent=(r.planet_name||"")+" · "+(r.tilt_deg??"—")+"°"; }
+async function loadDemo(){const r=await fetch("/api/demo");render(await r.json());}
+async function run(){const body={};INPUTS.forEach(([k,typ])=>{const v=document.getElementById("in_"+k).value;body[k]=typ==="number"?parseFloat(v):v;});
+ try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+ if(!r.ok) throw 0; render(await r.json());}catch(e){document.getElementById("verdict").textContent=t("error");}}
+document.getElementById("demoBtn").onclick=loadDemo; document.getElementById("runBtn").onclick=run;
+const slider=document.getElementById("yearSlider");
+if(slider) slider.oninput=()=>{const y=parseFloat(slider.value);const tilt=26.73*Math.sin(2*Math.PI*(y-2025.25)/29.447);
+ document.getElementById("rings").style.transform="scaleY("+Math.max(.03,Math.abs(Math.sin(tilt*Math.PI/180)))+")";
+ document.getElementById("heroCap").textContent=y.toFixed(1)+" · "+tilt.toFixed(1)+"°";};
+applyLang(); loadDemo();
+</script></body></html>
